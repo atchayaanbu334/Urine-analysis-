@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Educational urine examination reporting prototype">
+  <title>Urine Examination Reporting System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">CLINICAL PATHOLOGY</p>
+      <h1>Urine Examination Reporting</h1>
+      <p class="subtitle">Digital entry · Rule-based preliminary comments · Printable report</p>
+    </div>
+    <span class="prototype-tag">Educational prototype</span>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      <strong>Important:</strong> This application provides rule-based screening comments only.
+      It is not a validated AI diagnostic system. All results must be checked, interpreted and
+      authorized by a qualified laboratory professional before clinical use.
+    </div>
+
+    <form id="urineForm">
+      <section class="panel">
+        <div class="section-heading"><span>01</span><div><h2>Patient and sample details</h2><p>Enter the minimum identification and collection details.</p></div></div>
+        <div class="form-grid">
+          <label>Patient ID<input id="patientId" required maxlength="40" placeholder="e.g. OPD-001"></label>
+          <label>Patient name<input id="patientName" required maxlength="100" placeholder="Patient name"></label>
+          <label>Age (years)<input id="age" type="number" min="0" max="120" required></label>
+          <label>Sex
+            <select id="sex"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select>
+          </label>
+          <label>Sample date<input id="sampleDate" type="date" required></label>
+          <label>Sample type
+            <select id="sampleType"><option>Random</option><option>First morning</option><option>Midstream clean catch</option><option>Catheter specimen</option><option>Other</option></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><span>02</span><div><h2>Physical examination</h2><p>Record the macroscopic appearance of the specimen.</p></div></div>
+        <div class="form-grid three">
+          <label>Colour<select id="colour"><option>Pale yellow</option><option>Yellow</option><option>Dark yellow</option><option>Colourless</option><option>Red / pink</option><option>Brown</option><option>Other</option></select></label>
+          <label>Appearance<select id="appearance"><option>Clear</option><option>Slightly cloudy</option><option>Cloudy</option><option>Turbid</option></select></label>
+          <label>Specific gravity<input id="sg" type="number" min="1" max="1.05" step="0.001" value="1.020" required></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><span>03</span><div><h2>Chemical examination</h2><p>Enter dipstick or laboratory-reported findings.</p></div></div>
+        <div class="form-grid three">
+          <label>pH<input id="ph" type="number" min="4" max="9" step="0.5" value="6" required></label>
+          <label>Protein<select id="protein"><option>Negative</option><option>Trace</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option></select></label>
+          <label>Glucose<select id="glucose"><option>Negative</option><option>Trace</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option></select></label>
+          <label>Ketone<select id="ketone"><option>Negative</option><option>Trace</option><option>1+</option><option>2+</option><option>3+</option></select></label>
+          <label>Blood<select id="blood"><option>Negative</option><option>Trace</option><option>1+</option><option>2+</option><option>3+</option></select></label>
+          <label>Bilirubin<select id="bilirubin"><option>Negative</option><option>Positive</option></select></label>
+          <label>Nitrite<select id="nitrite"><option>Negative</option><option>Positive</option></select></label>
+          <label>Leukocyte esterase<select id="leukocyte"><option>Negative</option><option>Trace</option><option>1+</option><option>2+</option><option>3+</option></select></label>
+          <label>Urobilinogen<select id="urobilinogen"><option>Normal</option><option>Increased</option><option>Decreased</option></select></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><span>04</span><div><h2>Microscopic examination</h2><p>Enter counts per high-power field (HPF), where applicable.</p></div></div>
+        <div class="form-grid three">
+          <label>RBC / HPF<input id="rbc" type="number" min="0" max="10000" value="0"></label>
+          <label>WBC / HPF<input id="wbc" type="number" min="0" max="10000" value="0"></label>
+          <label>Epithelial cells / HPF<input id="epithelial" type="number" min="0" max="10000" value="0"></label>
+          <label>Casts<select id="casts"><option>Absent</option><option>Hyaline casts</option><option>Granular casts</option><option>RBC casts</option><option>WBC casts</option><option>Other casts</option></select></label>
+          <label>Crystals<select id="crystals"><option>Absent</option><option>Calcium oxalate</option><option>Uric acid</option><option>Triple phosphate</option><option>Cystine</option><option>Other</option></select></label>
+          <label>Bacteria<select id="bacteria"><option>Absent</option><option>Few</option><option>Moderate</option><option>Many</option></select></label>
+          <label>Yeast cells<select id="yeast"><option>Absent</option><option>Present</option></select></label>
+          <label>Mucus threads<select id="mucus"><option>Absent</option><option>Few</option><option>Moderate</option><option>Many</option></select></label>
+        </div>
+        <label class="full">Additional observations<textarea id="comments" rows="3" placeholder="Optional laboratory observations"></textarea></label>
+      </section>
+
+      <div class="actions no-print">
+        <button class="primary" type="submit">Generate preliminary report</button>
+        <button class="secondary" type="reset" id="resetBtn">Clear form</button>
+      </div>
+    </form>
+
+    <section id="reportSection" class="panel report hidden">
+      <div class="report-title">
+        <div><p class="eyebrow">CLINICAL PATHOLOGY LABORATORY</p><h2>Urine Examination Report</h2></div>
+        <span class="draft-label">DRAFT — NOT AUTHORIZED</span>
+      </div>
+      <div id="patientSummary" class="patient-summary"></div>
+      <h3>Examination results</h3>
+      <div class="table-wrap"><table><thead><tr><th>Section</th><th>Parameter</th><th>Observed result</th></tr></thead><tbody id="resultRows"></tbody></table></div>
+      <h3>Rule-based preliminary comments</h3>
+      <ul id="interpretationList" class="interpretations"></ul>
+      <div class="disclaimer">
+        These comments are generated by simple predefined rules and are not a diagnosis.
+        A negative screening comment does not exclude disease. Interpret results with the
+        clinical history, specimen quality, laboratory method and locally validated reference
+        intervals. Final review and authorization by qualified personnel are required.
+      </div>
+      <div class="signature">
+        <div>Verified by: __________________________</div>
+        <div>Date / time: _________________________</div>
+      </div>
+      <div class="actions no-print">
+        <button class="primary" type="button" id="printBtn">Print / Save as PDF</button>
+        <button class="secondary" type="button" id="csvBtn">Download results as CSV</button>
+      </div>
+    </section>
+    <footer>Prototype for educational demonstration. Do not enter identifiable real patient data into a public deployment.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
